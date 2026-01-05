@@ -1,0 +1,16 @@
+### Custom .gitignore template
+# Folders
+.idea/
+.vscode/
+node_modules/
+dist/
+build/
+coverage/
+
+# Files
+.DS_Store
+.env
+*.log
+*.js.map
+*.d.ts
+

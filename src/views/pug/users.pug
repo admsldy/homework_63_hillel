@@ -1,0 +1,21 @@
+doctype html
+html
+    head
+        meta(charset="UTF-8")
+        title= title
+        link(rel="icon", href="/favicon.ico")
+        link(rel="stylesheet", href="/css/style.css")
+    body(class=`theme-${theme}`)
+        .container
+            h1.title Users
+
+            a.light(href=`/theme/light?from=${encodeURIComponent(currentUrl)}`) Light theme
+            a.dark(href=`/theme/dark?from=${encodeURIComponent(currentUrl)}`) Dark theme
+
+            if users.length === 0
+                p.empty No users found
+            else
+                ul.user-list
+                  each user in users
+                      li.user-item
+                        a.user-link(href=`/users/${user.id}`) #{user.name}

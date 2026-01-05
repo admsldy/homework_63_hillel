@@ -1,0 +1,34 @@
+doctype html
+html
+    head
+        meta(charset="UTF-8")
+        title= title
+        link(rel="icon", href="/favicon.ico")
+        link(rel="stylesheet", href="/css/style.css")
+
+    body(class=`theme-${theme}`)
+        .container
+            h1.title User details
+
+            a.light(href=`/theme/light?from=${encodeURIComponent(currentUrl)}`) Light theme
+            a.dark(href=`/theme/dark?from=${encodeURIComponent(currentUrl)}`) Dark theme
+
+            if user
+                p.user-info
+                    strong ID:
+                    |  #{user.id}
+
+                p.user-info
+                    strong Username:
+                    |  #{user.name}
+                p.user-info
+                    strong Email:
+                    |   #{user.email}
+                p.user-info
+                    strong Phone:
+                    |   #{user.phone}
+
+            else
+                p.empty User not found
+
+            a.user-link(href="/users") ← Back to users
